@@ -778,32 +778,8 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .cs-card > summary.cs-sum b { color: var(--navy); font-size: 15px; } .cs-card[open] > summary.cs-sum { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .cs-card > summary.cs-sum { list-style: none; } .cs-card > summary.cs-sum::-webkit-details-marker { display: none; } .cs-card > summary.cs-sum::before { content: "▸"; color: var(--mauve); } .cs-card[open] > summary.cs-sum::before { content: "▾"; }
 .cs-ftbl tr.off td { opacity: .5; } .cs-ftbl textarea, .cs-qt textarea { width: 100%; min-width: 140px; resize: vertical; } .cs-qt .cs-mk { width: 60px; } .cs-fcase > * + * { margin-top: 8px; }
-
-/* Settings: Use TAMA in the Claude desktop app */
-.mcp-steps { margin: 6px 0 10px; padding-left: 22px; line-height: 1.7; }
-.mcp-steps li { margin: 6px 0; }
-.mcp-steps .btn { margin-left: 6px; vertical-align: middle; }
-
-/* "Help me write with AI" under the CLO / SLO statement box (only when an AI tool is linked) */
-.aiw { margin: -4px 0 8px; }
-.aiw-link { background: none; border: 0; padding: 2px 0; color: var(--mauve-dark); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.aiw-link:hover { color: var(--mauve); }
-.aiw-out .row-btns { margin-top: 8px; gap: 8px; align-items: center; flex-wrap: wrap; }
-.aiw-opts { margin: 6px 0 0; padding-left: 22px; }
-.aiw-opts li.ok { font-weight: 600; color: var(--navy); }
-
-/* "Claude sent N suggestions" button (js/claudeinbox.js), just above Ask the assistant */
-.cl-pill { position: fixed; right: max(22px, env(safe-area-inset-right, 0px)); bottom: calc(max(22px, env(safe-area-inset-bottom, 0px)) + 54px); z-index: 40; border: 0; border-radius: 24px; padding: 10px 16px; background: var(--mauve); color: #fff; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
-.cl-pill:hover { background: var(--mauve-dark); }
-.cl-item p { margin: 6px 0; }
-
-/* Settings: Use AI with TAMA, two boxes side by side */
-.ai-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
-@media (max-width: 900px) { .ai-opts { grid-template-columns: 1fr; } }
-.ai-opt { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; }
-.ai-opt.rec { border: 2px solid var(--mauve); background: var(--cream-soft); }
-.ai-opt h3 { font: 600 18px var(--serif); color: var(--navy); margin: 2px 0 6px; }
-.ai-opt p { margin: 6px 0; }
-.ai-opt-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--mauve-dark); background: var(--mauve-tint); border-radius: 10px; padding: 2px 9px; }
-.ai-privacy { margin-top: 12px; }
-#st-ai .alert-box { display: none; }   /* the shared privacy line under the two boxes says it */
+.po-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 12px 0; background: #fff; }
+.po-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 6px; } .po-head b { color: var(--navy); }
+.po-list { list-style: none; margin: 0; padding: 0; } .po-list li { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--line); } .po-list li:last-child { border-bottom: 0; }
+.po-n { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+.po-l { font-weight: 600; min-width: 130px; } .po-list .pl-mv { margin-left: auto; }
