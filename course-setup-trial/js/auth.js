@@ -7,9 +7,14 @@
    tests unless the address has ?gate=1.
    Locked copy (Dania 2026-12-05): the published test link holds the page code only as the scrambled file app.locked.json
    (made by tools/lock_site.py). It opens with TAMA's key (keys/app, field k), which the database gives only to allowed,
-   signed-in users, so without an allowed sign-in the code cannot be read. */
+   signed-in users, so without an allowed sign-in the code cannot be read.
+   Users list (Dania 2026-12-07): each time a signed-in person opens TAMA, their own Firestore doc users/<uid> is updated
+   (email, confirmed or not, signed-up date, last opened, access) so the owner sees the list on the Users (admin) page
+   (js/admin.js). Only sign-in information: never course data. The database rules let each person write only their own doc
+   and let only the owner read the list. */
 const KAU_TRIAL_END = Date.parse("2027-09-30T21:00:00Z");   // 1 October 2027, 00:00 in Riyadh
 const isKau = (e) => /@kau\.edu\.sa$/i.test((e || "").trim());
+const ADMIN_EMAIL = "dsabbahi@kau.edu.sa";   // TAMA's owner: the only one who sees the Users (admin) page
 const LOCKED = !!document.querySelector('meta[name="tama-locked"]');
 const local = ["localhost", "127.0.0.1"].includes(location.hostname) && !new URLSearchParams(location.search).has("gate");
 const $ = (id) => document.getElementById(id);
@@ -73,10 +78,18 @@ else {
     "auth/too-many-requests": "Too many tries. Please wait a few minutes and try again.", "auth/network-request-failed": "No internet connection. Please check it and try again." };
   const say = (e) => MSG[e && e.code] || `Something went wrong (${(e && (e.code || e.message)) || "unknown"}).`;
   try {
-    const F = await import("../vendor/firebase-bundle.js");
+    const F = await import("../vendor/firebase-bundle.js?v=2026120701");   // change the number when the bundle changes, so browsers fetch the new one
     const app = F.initializeApp({ apiKey: "AIzaSyDNdIsV1T3aH1slwelMF05RApnRI_pwecA", authDomain: "tama-848ff.firebaseapp.com",
       projectId: "tama-848ff", storageBucket: "tama-848ff.firebasestorage.app", messagingSenderId: "1091477469921", appId: "1:1091477469921:web:077855e2626d84e21515a0" });
     const auth = F.getAuth(app), db = F.getFirestore(app);
+    window.TAMA_FB = { F, db, auth };   // for the Users (admin) page
+    // keep this person's line of the users list up to date; never blocks or breaks the sign-in
+    const note = (user, access) => {
+      try {
+        const created = user.metadata && user.metadata.creationTime ? new Date(user.metadata.creationTime).toISOString() : "";
+        F.setDoc(F.doc(db, "users", user.uid), { email: user.email || "", verified: !!user.emailVerified, created, lastSignIn: F.serverTimestamp(), access }, { merge: true }).catch(() => {});
+      } catch (e) { /* the list is only for the owner */ }
+    };
     let creating = false;
     const out = async (e) => { e && e.preventDefault(); await F.signOut(auth); location.reload(); };
     window.__tamaSignOut = out;
@@ -84,10 +97,11 @@ else {
     async function after(user) {
       err("");
       if (!user) { show("g-signin"); return; }
-      if (!user.emailVerified) { $("g-vmail").textContent = user.email; show("g-verify"); return; }
+      if (!user.emailVerified) { note(user, "Email not confirmed yet"); $("g-vmail").textContent = user.email; show("g-verify"); return; }
       show("g-wait");
       const kau = isKau(user.email), now = Date.now();
       if (kau && now >= KAU_TRIAL_END) {
+        note(user, "KAU trial ended");
         $("g-nmail").textContent = user.email; $("g-nowhy").textContent = "The free trial for KAU staff ended on 30 September 2027. Please contact the TAMA team to continue."; show("g-nosub"); return;
       }
       let allowed = false, k = null, reached = true;
@@ -99,7 +113,9 @@ else {
         $("g-wait").innerHTML = '<p class="gate-muted">Opening TAMA…</p>';
         try { await openCode(k); } catch (e) { show("g-signin"); err("TAMA could not open. Please reload the page. If this keeps happening, tell the TAMA team."); return; }
       }
+      if (reached) note(user, allowed ? (kau ? "KAU free trial" : "Subscriber") : "No access");
       if (allowed) {
+        const na = $("nav-admin"); if (na) na.hidden = String(user.email).toLowerCase() !== ADMIN_EMAIL;
         unlock(`<span>${html(user.email)}${kau ? ` · <span class="who-trial">free trial until 30 Sep 2027</span>` : ""}</span> · <a href="#" id="sign-out">Sign out</a>`);
       } else {
         $("g-nmail").textContent = user.email;

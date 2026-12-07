@@ -783,3 +783,18 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .po-list { list-style: none; margin: 0; padding: 0; } .po-list li { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--line); } .po-list li:last-child { border-bottom: 0; }
 .po-n { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
 .po-l { font-weight: 600; min-width: 130px; } .po-list .pl-mv { margin-left: auto; }
+
+/* Users (admin) page (Dania 2026-12-07) */
+.ad-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.ad-card { background: var(--cream-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; }
+.ad-card b { font: 700 26px/1.1 var(--serif); color: var(--navy); }
+.ad-card span { color: var(--soft); font-size: 12.5px; }
+.ad-q { width: 100%; max-width: 360px; margin: 0 0 8px; }
+.ad-tbl td { vertical-align: middle; }
+.ad-add { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
+.ad-add > div { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+.ad-add > div.grow { flex: 1; }
+.ad-add label { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.ad-add input, .ad-q { width: 100%; border: 1.5px solid var(--field); border-radius: 8px; background: #fff; padding: 8px 11px; min-height: 38px; outline: none; transition: background-color .35s ease, border-color .15s ease, box-shadow .15s ease; }
+.ad-add input:not([type=date]):not(:placeholder-shown), .ad-add input[type=date]:valid, .ad-q:not(:placeholder-shown) { background: var(--filled); }
+.ad-add input:focus, .ad-q:focus { border-color: var(--mauve); box-shadow: 0 0 0 3px rgba(138, 93, 128, .2); }
