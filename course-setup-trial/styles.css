@@ -798,3 +798,9 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .ad-add input, .ad-q { width: 100%; border: 1.5px solid var(--field); border-radius: 8px; background: #fff; padding: 8px 11px; min-height: 38px; outline: none; transition: background-color .35s ease, border-color .15s ease, box-shadow .15s ease; }
 .ad-add input:not([type=date]):not(:placeholder-shown), .ad-add input[type=date]:valid, .ad-q:not(:placeholder-shown) { background: var(--filled); }
 .ad-add input:focus, .ad-q:focus { border-color: var(--mauve); box-shadow: 0 0 0 3px rgba(138, 93, 128, .2); }
+
+/* Install TAMA on this computer (Dania 2026-12-09): small top-bar button, shown only when the browser offers it */
+#btn-install[hidden] { display: none; }
+@media (max-width: 760px) { #btn-install { display: none; } }
+.inst-steps { margin: 8px 0 0 18px; padding: 0; color: var(--soft); font-size: 13.5px; }
+.inst-steps li { margin: 3px 0; }
