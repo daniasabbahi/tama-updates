@@ -843,3 +843,5 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .bp-skip { border: 2px solid var(--mauve); background: var(--mauve-tint); }
 .bp-skip > span { flex: 1 1 380px; }
 h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
+/* "How it looks" sample of the exam paper (Print the exam, step 4) */
+.ps-prev { background: #fff; border: 1px solid var(--sand); border-radius: 8px; padding: 16px 22px; margin: 4px 0 10px; color: #111; line-height: 1.45; max-width: 820px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
