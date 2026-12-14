@@ -839,3 +839,7 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .snap-table td:last-child { white-space: nowrap; text-align: right; }
 .cloud-state { margin-left: 6px; }
 .cloud-state.paused { color: #9a5b00; font-weight: 600; }
+/* "No blueprint needed?" box and (optional) tags on the Blueprint page (Dania 2026-12-14) */
+.bp-skip { border: 2px solid var(--mauve); background: var(--mauve-tint); }
+.bp-skip > span { flex: 1 1 380px; }
+h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
