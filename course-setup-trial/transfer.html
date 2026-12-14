@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TAMA: bring my data over</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8f4ee;font:16px "Segoe UI",system-ui,sans-serif;color:#1f2430}
+  .c{background:#fff;border-radius:14px;padding:26px 30px;max-width:440px;box-shadow:0 4px 20px rgba(20,30,50,.08);text-align:center;border-top:6px solid #8a5d80}
+  h1{color:#14365d;font-size:20px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="c"><h1>TAMA</h1><p id="msg">Looking for your TAMA data on this address…</p></div>
+<script>
+/* Bring my data over (Dania 2026-12-14). Each web address keeps its own browser storage, so data typed on the TAMA test link
+   cannot be seen on tama.education. tama.education opens this small page from the test link in a new window; it reads the
+   TAMA data kept for THIS address in this browser and hands it ONLY to a TAMA window at the addresses below (the browser
+   enforces that), then closes. It holds no TAMA code and sends nothing to any server. Nothing here is changed or deleted. */
+(function () {
+  const KEY = "tama_course_setup_trial_v1";
+  const ALLOWED = ["https://tama.education", "https://www.tama.education"];
+  const to = new URLSearchParams(location.search).get("to");
+  const msg = document.getElementById("msg");
+  if (!window.opener || !ALLOWED.includes(to)) { msg.textContent = "Open this page from TAMA: Your data, then “Bring my data from the test link”."; return; }
+  let text = null;
+  try { text = localStorage.getItem(KEY); } catch (e) { text = null; }
+  let courses = 0;
+  try { courses = text ? (JSON.parse(text).tables.courses || []).length : 0; } catch (e) { courses = 0; }
+  window.opener.postMessage({ type: "tama-transfer", text: courses ? text : null, courses, from: location.href }, to);
+  msg.textContent = courses ? `Found ${courses} course(s). They are being added to TAMA. You can close this window.` : "No TAMA courses were found on the test link in this browser. You can close this window.";
+  setTimeout(() => window.close(), courses ? 800 : 4000);
+})();
+</script>
+</body>
+</html>

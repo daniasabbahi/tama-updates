@@ -3,7 +3,8 @@
    - a confirmed @kau.edu.sa email (not stu.kau.edu.sa): free trial until the end of 30 September 2027, Riyadh time;
    - anyone else: only if the owner added them (Firestore subscribers/<email>). The check is TAMA's: the database lets
      the user read keys/app only when its own rules allow them.
-   Course data never goes to Firebase: only the sign-in does. On this computer (localhost) the sign-in is skipped for the
+   Course data (Dania 2026-12-14): kept in the browser AND, as a backup, in the person's own userdata/<uid> in Firestore
+   (js/cloud.js), which only they can read or write. On this computer (localhost) the sign-in is skipped for the
    tests unless the address has ?gate=1.
    Locked copy (Dania 2026-12-05): the published test link holds the page code only as the scrambled file app.locked.json
    (made by tools/lock_site.py). It opens with TAMA's key (keys/app, field k), which the database gives only to allowed,
@@ -48,7 +49,7 @@ else {
   box.hidden = false;
   box.innerHTML = `<div class="gate-card">
     <div class="gate-band"><small>Teaching · Assessment · Measuring achievement</small><h1>TAMA</h1></div>
-    <p class="gate-note">Sign in with your TAMA account. Your courses and marks stay on this computer and are not sent to any server.</p>
+    <p class="gate-note">Sign in with your TAMA account. Your courses and marks are saved on this computer and in your own TAMA account, so they follow you to any computer. Only you can open them.</p>
     <div id="g-signin" class="gate-view" hidden>
       <div class="gate-tabs"><button type="button" id="g-tin" class="on">Sign in</button><button type="button" id="g-tnew">Create account</button></div>
       <label for="g-em">Email</label><input type="email" id="g-em" autocomplete="username" placeholder="name@kau.edu.sa">
@@ -116,6 +117,8 @@ else {
       if (reached) note(user, allowed ? (kau ? "KAU free trial" : "Subscriber") : "No access");
       if (allowed) {
         const na = $("nav-admin"); if (na) na.hidden = String(user.email).toLowerCase() !== ADMIN_EMAIL;
+        window.TAMA_USER = user;
+        setTimeout(() => window.dispatchEvent(new Event("tama-signed-in")), 0);   // js/cloud.js starts the account copy
         unlock(`<span>${html(user.email)}${kau ? ` · <span class="who-trial">free trial until 30 Sep 2027</span>` : ""}</span> · <a href="#" id="sign-out">Sign out</a>`);
       } else {
         $("g-nmail").textContent = user.email;

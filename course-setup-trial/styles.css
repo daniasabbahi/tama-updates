@@ -833,3 +833,9 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .ai-opt-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--mauve-dark); background: var(--mauve-tint); border-radius: 10px; padding: 2px 9px; }
 .ai-privacy { margin-top: 12px; }
 #st-ai .alert-box { display: none; }   /* the shared privacy line under the two boxes says it */
+/* Your data: safety copies list */
+.snap-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.snap-table td { padding: 6px 6px; border-bottom: 1px solid var(--sand); vertical-align: middle; }
+.snap-table td:last-child { white-space: nowrap; text-align: right; }
+.cloud-state { margin-left: 6px; }
+.cloud-state.paused { color: #9a5b00; font-weight: 600; }
