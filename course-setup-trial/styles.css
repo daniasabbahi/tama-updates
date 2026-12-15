@@ -845,3 +845,10 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 /* "How it looks" sample of the exam paper (Print the exam, step 4) */
 .ps-prev { background: #fff; border: 1px solid var(--sand); border-radius: 8px; padding: 16px 22px; margin: 4px 0 10px; color: #111; line-height: 1.45; max-width: 820px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+/* Shuffle, versions and numbering (Print the exam, step 5) */
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-bottom: 8px; }
+.pv-grid .tick-line { align-items: flex-start; gap: 8px; }
+.pv-row { align-items: flex-end; gap: 18px; }
+.pv-first input { width: 70px; }
+.pv-h { margin: 14px 0 4px; color: var(--navy, #14365d); font-size: 14px; }
+@media (max-width: 760px) { .pv-grid { grid-template-columns: 1fr; } }
