@@ -911,3 +911,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .help-panel .tpl-guide .tpl-words2 td:last-child, .help-panel .tpl-guide .tpl-words2 th:last-child { display: none; }
 /* Boxes in a row always line up (Dania's standing rule): each field's box sits at the bottom of its row, label just above it. */
 .grid > .fld { align-self: stretch; justify-content: flex-end; }
+.qf-tb { position: sticky; top: 64px; z-index: 3; background: #fff; padding: 4px 0; }
+.qf-q { border: 1px solid var(--sand); border-radius: 8px; padding: 6px 10px; margin: 6px 0; background: #fff; }
+.qf-q > summary { cursor: pointer; }
+.qf-q[open] > summary { margin-bottom: 8px; }
