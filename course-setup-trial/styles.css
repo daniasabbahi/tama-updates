@@ -943,3 +943,12 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .grid > .fld.rte-fld > .rte { flex: 1 1 auto; }
 .qf-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .qf-opts .fld { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 8px; }
+
+/* Top bar never makes the page wider than the window (Dania 2026-12-17): the long texts (save state, account copy,
+   email and trial) shrink with "..." and the full text shows on hover; the buttons keep their size. */
+.top { min-width: 0; }
+.crumbs { flex: 0 1 auto; }
+.top-right { min-width: 0; flex: 0 1 auto; }
+.top-right > .btn, .top-right > .trial-tag { flex: none; }
+.top-right > .save-state, .top-right > .who-bar { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-right > .cloud-state { flex: 0 2 auto; }
