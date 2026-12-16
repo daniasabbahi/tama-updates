@@ -925,5 +925,5 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .eb-subs { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; }
 .eb-sub { background: var(--mauve-tint); border-radius: 8px; padding: 3px 10px; }
 .eb-subs-link { font-size: 13px; }
-#sec-plsub #xs-box { border: 0; padding: 0; background: none; }
-#sec-plsub #xs-box > summary { display: none; }
+#sec-plsub { padding-top: 14px; padding-bottom: 14px; }
+#sec-plsub #xs-box { margin: 0; }
