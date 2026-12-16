@@ -861,3 +861,21 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .ps-mini { display: block; font-size: 10px; line-height: 1.3; color: #222; background: #fff; border: 1px solid #e3ded3; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; min-height: 92px; }
 .ps-mini i { color: #777; font-style: normal; font-size: 9px; }
 .ps-custom { align-self: center; font-size: 13px; color: var(--mauve-dark); font-weight: 600; }
+/* Word template help, in plain words (Dania 2026-12-16) */
+.tpl-steps { margin: 4px 0 10px 18px; padding: 0; font-size: 13.5px; line-height: 1.6; }
+.tpl-steps li { margin: 3px 0; }
+.tpl-steps code, .tpl-more code { background: var(--mauve-tint); border-radius: 4px; padding: 0 4px; font-size: 12px; white-space: nowrap; }
+.tpl-h { margin: 14px 0 4px; color: var(--navy); font-size: 14px; }
+.tpl-h .muted { font-weight: 400; font-size: 12px; }
+.tpl-words2 { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0 10px; }
+.tpl-words2 th { text-align: left; font-size: 12px; color: #555; font-weight: 600; padding: 6px 8px; border-bottom: 2px solid var(--sand); }
+.tpl-words2 td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tpl-words2 td:first-child { width: 210px; }
+.tpl-words2 td:last-child { width: 32%; }
+.tpl-words2 .tpl-grp td { background: var(--cream-soft); color: var(--navy); font-weight: 700; font-size: 12.5px; padding-top: 8px; }
+.tpl-copy { cursor: pointer; background: var(--mauve-tint); border: 1px solid transparent; border-radius: 4px; padding: 1px 6px; font-size: 12px; white-space: nowrap; }
+.tpl-copy:hover { border-color: var(--mauve); }
+.tpl-ex { color: #222; }
+.tpl-more { margin: 4px 0 10px; }
+.tpl-more summary { cursor: pointer; color: var(--mauve-dark); font-weight: 600; font-size: 13px; }
+@media (max-width: 760px) { .tpl-words2 td:first-child, .tpl-words2 td:last-child { width: auto; } }
