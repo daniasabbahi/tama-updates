@@ -915,3 +915,15 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qf-q { border: 1px solid var(--sand); border-radius: 8px; padding: 6px 10px; margin: 6px 0; background: #fff; }
 .qf-q > summary { cursor: pointer; }
 .qf-q[open] > summary { margin-bottom: 8px; }
+.qf-mv { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+.qf-mv .btn { padding: 1px 8px; }
+.qf-own { background: var(--mauve-tint); color: var(--mauve-dark); font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; }
+.qf-stem { color: #444; }
+.qf-look { border-top: 1px dashed var(--sand); margin-top: 10px; padding-top: 8px; }
+.qf-look h5 { margin: 0 0 6px; }
+.eb-next { margin-bottom: 12px; }
+.eb-subs { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 14px; }
+.eb-sub { background: var(--mauve-tint); border-radius: 8px; padding: 3px 10px; }
+.eb-subs-link { font-size: 13px; }
+#sec-plsub #xs-box { border: 0; padding: 0; background: none; }
+#sec-plsub #xs-box > summary { display: none; }
