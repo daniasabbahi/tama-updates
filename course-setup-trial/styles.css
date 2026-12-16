@@ -937,3 +937,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .pl-sec .pl-row:not(.logo) > .refill, .pl-sec .pl-row:not(.logo) > .refill-gap { grid-column: 2; }
 .pl-sec .pl-row:not(.logo) > select, .pl-sec .pl-row:not(.logo) > .tick-line, .pl-sec .pl-row:not(.logo) > .pl-mv { grid-row: 2; }
 .pl-sec .pl-row:not(.logo) .pl-ctl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pl-own-col { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; } .pl-own-col input[type=color] { width: 34px; height: 30px; padding: 1px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
