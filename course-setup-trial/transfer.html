@@ -24,13 +24,19 @@
   const to = new URLSearchParams(location.search).get("to");
   const msg = document.getElementById("msg");
   if (!window.opener || !ALLOWED.includes(to)) { msg.textContent = "Open this page from TAMA: Your data, then “Bring my data from the test link”."; return; }
-  let text = null;
-  try { text = localStorage.getItem(KEY); } catch (e) { text = null; }
-  let courses = 0;
-  try { courses = text ? (JSON.parse(text).tables.courses || []).length : 0; } catch (e) { courses = 0; }
-  window.opener.postMessage({ type: "tama-transfer", text: courses ? text : null, courses, from: location.href }, to);
-  msg.textContent = courses ? `Found ${courses} course(s). They are being added to TAMA. You can close this window.` : "No TAMA courses were found on the test link in this browser. You can close this window.";
-  setTimeout(() => window.close(), courses ? 800 : 4000);
+  // big data is kept in the browser database (IndexedDB "tama_trial", key "main") and the small box only says so (js/store.js)
+  const fromDb = () => new Promise((res) => { try { const r = indexedDB.open("tama_trial", 1); r.onupgradeneeded = () => r.result.createObjectStore("h");
+    r.onerror = () => res(null); r.onsuccess = () => { try { const q = r.result.transaction("h").objectStore("h").get("main"); q.onsuccess = () => res(q.result && q.result.text || null); q.onerror = () => res(null); } catch (e) { res(null); } }; } catch (e) { res(null); } });
+  (async () => {
+    let text = null;
+    try { text = localStorage.getItem(KEY); } catch (e) { text = null; }
+    if (text && text.startsWith('{"__tama_in_idb":')) text = await fromDb();
+    let courses = 0;
+    try { courses = text ? (JSON.parse(text).tables.courses || []).length : 0; } catch (e) { courses = 0; }
+    window.opener.postMessage({ type: "tama-transfer", text: courses ? text : null, courses, from: location.href }, to);
+    msg.textContent = courses ? `Found ${courses} course(s). They are being added to TAMA. You can close this window.` : "No TAMA courses were found on the test link in this browser. You can close this window.";
+    setTimeout(() => window.close(), courses ? 800 : 4000);
+  })();
 })();
 </script>
 </body>
