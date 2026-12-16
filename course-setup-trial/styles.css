@@ -879,6 +879,33 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .tpl-more { margin: 4px 0 10px; }
 .tpl-more summary { cursor: pointer; color: var(--mauve-dark); font-weight: 600; font-size: 13px; }
 @media (max-width: 760px) { .tpl-words2 td:first-child, .tpl-words2 td:last-child { width: auto; } }
+
+/* ---------- Exam builder additions (Dania 2026-12-16, from her Exam Builder): formatting bar, preview, bank reuse ---------- */
+.rte-tb { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #f7f5f9; margin: 4px 0 2px; }
+.rte-tb button { min-width: 32px; height: 32px; padding: 0 7px; border: 1px solid transparent; border-radius: 6px; background: transparent; cursor: pointer; font-size: 14px; color: var(--navy); }
+.rte-tb button:hover { background: #fff; border-color: var(--line); }
+.rte-sep { width: 1px; background: var(--line); margin: 4px 3px; }
+.rte-note { margin: 2px 0 8px; font-size: 12.5px; }
+.rte { min-height: 40px; border: 1.5px solid var(--field); border-radius: 8px; padding: 8px 10px; background: #fff; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.rte.multi { min-height: 66px; }
+.rte:focus { border-color: var(--mauve); box-shadow: 0 0 0 2px rgba(138, 90, 131, .15); }
+.rte-fld.filled .rte { background: var(--filled); }
+.rte:empty::before { content: attr(data-ph); color: #999; }
+.qa-modes { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.eb-paste-box { width: 100%; font: 14px/1.5 var(--font); border: 1.5px solid var(--field); border-radius: 8px; padding: 10px; }
+.pr-grid.with-prev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 44%); gap: 20px; align-items: start; }
+.pr-grid .pr-prev { position: sticky; top: 12px; }
+@media (max-width: 1250px) { .pr-grid.with-prev { grid-template-columns: minmax(0, 1fr); } .pr-grid .pr-prev { position: static; order: -1; } }
+.eb-prev { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 12px; display: grid; gap: 10px; }
+.eb-prev-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .eb-prev-h b { color: var(--navy); font-size: 15px; } .eb-prev-h .muted { font-size: 12.5px; }
+.eb-prev-tabs { flex-wrap: wrap; }
+.eb-prev-frame { background: #e9edf2; border-radius: 8px; overflow: hidden; }
+.eb-prev-frame iframe { display: block; width: 100%; height: min(78vh, 900px); border: 0; background: #e9edf2; }
+.qb-reuse { border: 1px dashed var(--mauve); border-radius: 10px; padding: 8px 12px; margin: 10px 0; background: #fbf8fc; }
+.qb-reuse .row-btns { align-items: center; gap: 8px; }
+.qb-acts { margin: 0 0 8px; }
+.undo-toast .undo-b { opacity: 1 !important; font-size: 13px !important; font-weight: 700; text-decoration: underline; margin-left: 10px !important; }
+.undo-toast .undo-b + button { margin-left: 4px; }
 .linkish { background: none; border: 0; padding: 0; color: var(--mauve, #7a4d7a); text-decoration: underline; cursor: pointer; font: inherit; font-weight: 600; }
 .help-panel .tpl-guide .tpl-words2 { font-size: 12.5px; }
 .help-panel .tpl-guide .tpl-words2 td:last-child, .help-panel .tpl-guide .tpl-words2 th:last-child { display: none; }
