@@ -931,3 +931,9 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .g-tbl tr.g-sub td { padding-top: 2px; padding-bottom: 2px; font-size: 13.5px; color: #555; background: #fbf9f5; }
 .g-sub-edit { font-size: 12.5px; }
 .qb-list select.qb-ed { min-width: 96px; }
+/* title lines: the text on its own line, then font, size, colour, bold and the buttons in one tidy row (Dania 2026-12-16) */
+.pl-sec .pl-row:not(.logo) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.pl-sec .pl-row:not(.logo) > input[type=text] { grid-column: 1; }
+.pl-sec .pl-row:not(.logo) > .refill, .pl-sec .pl-row:not(.logo) > .refill-gap { grid-column: 2; }
+.pl-sec .pl-row:not(.logo) > select, .pl-sec .pl-row:not(.logo) > .tick-line, .pl-sec .pl-row:not(.logo) > .pl-mv { grid-row: 2; }
+.pl-sec .pl-row:not(.logo) .pl-ctl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
