@@ -1003,3 +1003,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .ps-grid > .fld { gap: 5px; } .ps-grid > .fld > .lbl { height: 2.7em; min-height: 0; margin: 0; }
 .ps-grid > .fld > .seg { margin-top: 0; }
 .ps-scope { align-items: center; gap: 10px; margin-top: 10px; } .ps-scope .lbl { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+.qb-list td.qb-topic { min-width: 96px; } .qb-list td.qb-topic input.cell { width: 100%; font-size: 12.5px; }
