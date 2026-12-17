@@ -1004,3 +1004,10 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .ps-grid > .fld > .seg { margin-top: 0; }
 .ps-scope { align-items: center; gap: 10px; margin-top: 10px; } .ps-scope .lbl { font-size: 12.5px; font-weight: 600; color: var(--navy); }
 .qb-list td.qb-topic { min-width: 96px; } .qb-list td.qb-topic input.cell { width: 100%; font-size: 12.5px; }
+/* Print page: every step folds under its title (Dania 2026-12-17) */
+.pr-fold { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin: 10px 0; padding: 0 14px; }
+.pr-fold > summary.pr-step { cursor: pointer; list-style: none; margin: 0; padding: 12px 0; }
+.pr-fold > summary.pr-step::-webkit-details-marker { display: none; }
+.pr-fold > summary.pr-step::after { content: "\25B8"; margin-left: auto; color: var(--mauve-dark, #6b3f66); font-size: 14px; transition: transform .15s; }
+.pr-fold[open] > summary.pr-step::after { transform: rotate(90deg); }
+.pr-fold > .pr-body { padding: 0 0 12px; }
