@@ -962,3 +962,9 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-del { align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .btn.danger { border-color: #b45309; color: #92400e; } .btn.danger:disabled { opacity: .5; cursor: not-allowed; }
 .tick-line[hidden], .warn-text[hidden] { display: none !important; }
+/* Build the exam: the two choices side by side, same size, contents lined up (Dania 2026-12-17) */
+.qa-modes.eb-src { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.qa-modes.eb-src .qa-mode { height: 100%; justify-content: flex-start; }
+.qa-mode:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 700px) { .qa-modes.eb-src { grid-template-columns: 1fr; } }
+.eb-here td.wrap { min-width: 240px; }
