@@ -1011,3 +1011,19 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .pr-fold > summary.pr-step::after { content: "\25B8"; margin-left: auto; color: var(--mauve-dark, #6b3f66); font-size: 14px; transition: transform .15s; }
 .pr-fold[open] > summary.pr-step::after { transform: rotate(90deg); }
 .pr-fold > .pr-body { padding: 0 0 12px; }
+
+/* All exams of this course: summary cards (aligned: same height, buttons on one line at the bottom) */
+.ex-sum { margin: 0 0 14px; }
+.ex-sum > summary { cursor: pointer; padding: 6px 0; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: stretch; margin: 8px 0; }
+.ex-card { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line, #e3dde6); border-radius: 10px; padding: 12px 14px; background: #fff; min-width: 0; }
+.ex-card.on { border-color: var(--mauve, #8e5c8e); box-shadow: 0 0 0 2px rgba(142, 92, 142, .18); }
+.ex-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 22px; }
+.ex-kind { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f1ecf3; color: #5b3f5b; }
+.ex-now { font-size: 12px; font-weight: 600; color: var(--mauve, #8e5c8e); }
+.ex-name { margin: 0; font-size: 16px; line-height: 1.3; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.ex-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.ex-line { margin: 0; font-size: 13px; line-height: 1.35; min-height: 1.35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.ex-acts { flex-wrap: nowrap; }
+.ex-acts .ex-dup { margin-left: auto; font-size: 15px; padding-left: 10px; padding-right: 10px; }
