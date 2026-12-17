@@ -952,3 +952,13 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .top-right > .btn, .top-right > .trial-tag { flex: none; }
 .top-right > .save-state, .top-right > .who-bar { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-right > .cloud-state { flex: 0 2 auto; }
+/* Question bank: the table always fits the page (Dania 2026-12-17, "the page is wider than the screen"):
+   narrow selects, headers may wrap, the question text gets the room, and the box scrolls inside itself if ever needed */
+.bp-wrap:has(> .qb-list) { overflow-x: auto; max-width: 100%; }
+.qb-list th { white-space: normal; word-break: normal; overflow-wrap: normal; hyphens: manual; }
+.qb-list td select.cell { width: 100%; min-width: 0; max-width: 112px; font-size: 13px; padding-left: 6px; padding-right: 18px; text-overflow: ellipsis; }
+.qb-list td.wrap { min-width: 180px; }
+.qb-list td, .qb-list th { padding-left: 5px; padding-right: 5px; }
+.qb-del { align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.btn.danger { border-color: #b45309; color: #92400e; } .btn.danger:disabled { opacity: .5; cursor: not-allowed; }
+.tick-line[hidden], .warn-text[hidden] { display: none !important; }
