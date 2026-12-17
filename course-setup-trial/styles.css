@@ -1027,3 +1027,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .ex-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
 .ex-acts { flex-wrap: nowrap; }
 .ex-acts .ex-dup { margin-left: auto; font-size: 15px; padding-left: 10px; padding-right: 10px; }
+/* Download or print: one compact line, print icon last (Dania 2026-12-17) */
+.qm-print { flex-wrap: nowrap; gap: 6px; }
+.qm-print .pp-b { padding: 4px 10px; font-size: 13px; min-height: 0; line-height: 1.3; white-space: nowrap; }
+.qm-print .pp-print { padding: 4px 9px; display: inline-flex; align-items: center; }
