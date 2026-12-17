@@ -1032,3 +1032,10 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qm-print .pp-b { padding: 4px 10px; font-size: 13px; min-height: 0; line-height: 1.3; white-space: nowrap; }
 .qm-print .pp-print { padding: 4px 9px; display: inline-flex; align-items: center; }
 .note.pp-note { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+.ex-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ex-card { padding: 10px 12px; gap: 4px; }
+.ex-name { font-size: 14.5px; }
+.ex-stats, .ex-line { font-size: 12.5px; }
+.ex-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.ex-acts .btn { padding: 4px 10px; font-size: 12.5px; min-height: 0; line-height: 1.3; white-space: nowrap; }
+.ex-acts .ex-dup { font-size: 13px; padding: 4px 8px; }
