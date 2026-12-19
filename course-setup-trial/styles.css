@@ -1043,3 +1043,9 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qx-tp input.cell { flex: 1; min-width: 0; font-size: 12px; padding: 3px 6px; }
 .qx-alltopic { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
 .qx-alltopic input { width: 260px; max-width: 100%; padding: 5px 8px; }
+
+/* Edit a question in the bank (Dania 2026-12-19) */
+.qb-det-edit { display: block; }
+.qb-edit { border: 1px solid var(--line, #e3dde6); border-radius: 10px; padding: 12px 14px; background: #fff; }
+.qb-edit h5 { margin: 0 0 8px; }
+.qe-ob { margin: 2px 0 8px; }
