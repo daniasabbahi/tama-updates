@@ -1076,3 +1076,5 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-list td.ctr, .qb-list td.qb-btns { vertical-align: top !important; }
 .qb-list td select.cell[data-qbed="level"] { min-width: 116px; }
 .qb-list td.qb-topic input.cell { padding: 6px 8px; }
+.qb-ver { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 999px; background: #fff1e0; color: #8a5300; font-size: 11px; white-space: nowrap; }
+.qb-vers { margin-bottom: 8px; }
