@@ -1095,3 +1095,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 /* page count note (Dania 2026-12-19: yellow box, to be clear) */
 .pg-count{display:flex;gap:10px;align-items:flex-start;border:2px solid #d4a514;background:#fff8db;color:#5c4400;border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:13.5px;line-height:1.5}
 .pg-count b{color:#4a3700}.pg-count .pg-ic{font-size:17px;line-height:1.2;color:#b8860b;font-weight:700}
+.qb-usedfull{margin:6px 0 10px;font-size:13.5px}.qb-usedfull h5{margin:0 0 4px}
