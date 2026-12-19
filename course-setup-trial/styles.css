@@ -1090,3 +1090,5 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .rh-box .lbl{font-weight:600}
 .rh-sample{font-size:12px;color:#777;border:1px dashed #ccc;border-radius:6px;padding:3px 8px}
 .rh-sample.off{text-decoration:line-through;opacity:.6}
+.pg-own input{width:100%}
+.pg-box .ps-grid{align-items:start}.pg-box .ps-grid>.fld{margin-top:0}
