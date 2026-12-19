@@ -1084,3 +1084,9 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qf-ans { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
 .qf-ans select, .qf-ans input { margin-left: 6px; padding: 4px 8px; }
 .qf-keytag { font-size: 12px; color: #2e7d4f; background: #eaf6ee; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+
+/* small line at the top of every page (Print step 2) */
+.rh-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rh-box .lbl{font-weight:600}
+.rh-sample{font-size:12px;color:#777;border:1px dashed #ccc;border-radius:6px;padding:3px 8px}
+.rh-sample.off{text-decoration:line-through;opacity:.6}
