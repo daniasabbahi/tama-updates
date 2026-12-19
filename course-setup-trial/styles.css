@@ -1096,3 +1096,29 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .pg-count{display:flex;gap:10px;align-items:flex-start;border:2px solid #d4a514;background:#fff8db;color:#5c4400;border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:13.5px;line-height:1.5}
 .pg-count b{color:#4a3700}.pg-count .pg-ic{font-size:17px;line-height:1.2;color:#b8860b;font-weight:700}
 .qb-usedfull{margin:6px 0 10px;font-size:13.5px}.qb-usedfull h5{margin:0 0 4px}
+
+/* Shared courses (js/share.js, Dania 2026-12-19) */
+.share-add { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin: 6px 0 10px; max-width: 760px; }
+.share-add .fld { flex: 1 1 320px; margin: 0; }
+.share-add .btn { flex: none; align-self: flex-end; box-sizing: border-box; height: 39px; }
+.share-people { max-width: 760px; }
+.share-people th:nth-child(2), .share-people td:nth-child(2) { width: 110px; }
+.share-people th:nth-child(3), .share-people td:nth-child(3) { width: 200px; }
+.share-people th:nth-child(4), .share-people td:nth-child(4) { width: 96px; text-align: right; }
+.share-people td { vertical-align: middle; padding: 7px 8px; }
+.share-who { display: block; }
+.share-status { margin-top: 4px; }
+/* the orange framed warning (warning-style rule), as a box that stays in the corner until it is closed */
+.toast.share-alert { background: #fff1e6; color: #7c2d12; border: 2px solid #c2410c; box-shadow: 0 0 0 3px rgba(194, 65, 12, .12), 0 8px 24px rgba(0,0,0,.16); font-weight: 500; }
+.toast.share-alert b { color: #7c2d12; }
+.toast.share-alert .ti { background: #c2410c; color: #fff; }
+.toast.share-alert .x { color: #7c2d12; }
+.toast.share-alert .row-btns { margin-top: 8px; gap: 8px; }
+.toast.share-alert.share-offer { background: var(--cream-soft); color: var(--ink); border-color: var(--navy); box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+.toast.share-alert.share-offer b { color: var(--navy); }
+.toast.share-alert.share-offer .ti { background: var(--navy); }
+.toast.share-alert.share-offer .x { color: var(--navy); }
+.toast.share-alert .row-btns .btn { opacity: 1; margin: 0; font-size: 12.5px; padding: 5px 12px; border-radius: 8px; cursor: pointer; background: #fff; color: #7c2d12; border: 1px solid #c2410c; }
+.toast.share-alert .row-btns .btn.primary { background: #c2410c; color: #fff; border-color: #c2410c; }
+.toast.share-alert.share-offer .row-btns .btn { color: var(--navy); border-color: var(--navy); }
+.toast.share-alert.share-offer .row-btns .btn.primary { background: var(--navy); color: #fff; }

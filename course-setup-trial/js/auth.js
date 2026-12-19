@@ -17,7 +17,10 @@ const KAU_TRIAL_END = Date.parse("2027-09-30T21:00:00Z");   // 1 October 2027, 0
 const isKau = (e) => /@kau\.edu\.sa$/i.test((e || "").trim());
 const ADMIN_EMAIL = "dsabbahi@kau.edu.sa";   // TAMA's owner: the only one who sees the Users (admin) page
 const LOCKED = !!document.querySelector('meta[name="tama-locked"]');
-const local = ["localhost", "127.0.0.1"].includes(location.hostname) && !new URLSearchParams(location.search).has("gate");
+const onThisComputer = ["localhost", "127.0.0.1"].includes(location.hostname);
+const local = onThisComputer && !new URLSearchParams(location.search).has("gate") && !new URLSearchParams(location.search).has("emu");
+// tests on this computer only: ?emu=1 uses Firebase's practice servers (emulators) instead of the real database
+const emu = onThisComputer && new URLSearchParams(location.search).has("emu");
 const $ = (id) => document.getElementById(id);
 const html = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -79,10 +82,11 @@ else {
     "auth/too-many-requests": "Too many tries. Please wait a few minutes and try again.", "auth/network-request-failed": "No internet connection. Please check it and try again." };
   const say = (e) => MSG[e && e.code] || `Something went wrong (${(e && (e.code || e.message)) || "unknown"}).`;
   try {
-    const F = await import("../vendor/firebase-bundle.js?v=2026120701");   // change the number when the bundle changes, so browsers fetch the new one
+    const F = await import("../vendor/firebase-bundle.js?v=2026121901");   // change the number when the bundle changes, so browsers fetch the new one
     const app = F.initializeApp({ apiKey: "AIzaSyDNdIsV1T3aH1slwelMF05RApnRI_pwecA", authDomain: "tama-848ff.firebaseapp.com",
       projectId: "tama-848ff", storageBucket: "tama-848ff.firebasestorage.app", messagingSenderId: "1091477469921", appId: "1:1091477469921:web:077855e2626d84e21515a0" });
     const auth = F.getAuth(app), db = F.getFirestore(app);
+    if (emu) { F.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true }); F.connectFirestoreEmulator(db, "127.0.0.1", 8080); }
     window.TAMA_FB = { F, db, auth };   // for the Users (admin) page
     // keep this person's line of the users list up to date; never blocks or breaks the sign-in
     const note = (user, access) => {
