@@ -1053,3 +1053,26 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .kcard { display: flex; flex-direction: column; }
 .kcard .lab { flex: 1 0 auto; }
 .kcards.qm-k { max-width: none; }   /* same width as the search box under it */
+/* Question bank table: fits the window (Dania 2026-12-19) - year/term under "Used in", item analysis in one column, ✎ on every row */
+.qb-list td.qb-btns { white-space: nowrap; width: 1%; }
+.qb-edbtn { border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; color: var(--mauve-dark); font-size: 13px; padding: 1px 6px; margin-left: 2px; }
+.qb-edbtn:hover { background: #f1ecf3; }
+.qb-list td.qb-used { min-width: 110px; max-width: 170px; }
+.qb-list td.qb-ia1 { min-width: 96px; font-size: 12.5px; }
+.qb-list td select.cell[data-qbed="slo"], .qb-list td select.cell[data-qbed="clo"] { min-width: 64px; }
+.qb-list td select.cell[data-qbed="level"] { min-width: 96px; }
+.qb-list td select.cell[data-qbed="part"] { min-width: 72px; }
+.qb-list td { vertical-align: top; }
+.qb-list td.ctr input[type=checkbox] { margin-top: 4px; }
+.qb-list td select.cell { padding-right: 16px; }
+.qb-list td select.cell[data-qbed="slo"], .qb-list td select.cell[data-qbed="clo"] { min-width: 76px; }
+.qb-list td select.cell[data-qbed="level"] { min-width: 100px; }
+.qb-list td select.cell[data-qbed="part"] { min-width: 76px; }
+.qb-list td.wrap { min-width: 140px; }
+.qb-list td.qb-used { min-width: 96px; max-width: 150px; }
+.qb-list td.qb-topic { min-width: 80px; }
+.qb-list td.qb-ia1 { min-width: 80px; }
+.qb-list td select.qb-clo { display: block; margin-top: 4px; }
+.qb-list td.ctr, .qb-list td.qb-btns { vertical-align: top !important; }
+.qb-list td select.cell[data-qbed="level"] { min-width: 116px; }
+.qb-list td.qb-topic input.cell { padding: 6px 8px; }
