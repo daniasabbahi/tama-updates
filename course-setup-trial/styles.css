@@ -1049,3 +1049,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-edit { border: 1px solid var(--line, #e3dde6); border-radius: 10px; padding: 12px 14px; background: #fff; }
 .qb-edit h5 { margin: 0 0 8px; }
 .qe-ob { margin: 2px 0 8px; }
+/* Number cards in a row: the label takes the spare height, so every number (and bar under it) sits on one line (Dania 2026-12-19) */
+.kcard { display: flex; flex-direction: column; }
+.kcard .lab { flex: 1 0 auto; }
+.kcards.qm-k { max-width: none; }   /* same width as the search box under it */
