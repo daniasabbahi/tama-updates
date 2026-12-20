@@ -1122,3 +1122,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .toast.share-alert .row-btns .btn.primary { background: #c2410c; color: #fff; border-color: #c2410c; }
 .toast.share-alert.share-offer .row-btns .btn { color: var(--navy); border-color: var(--navy); }
 .toast.share-alert.share-offer .row-btns .btn.primary { background: var(--navy); color: #fff; }
+.eb-here td { vertical-align: middle; }
