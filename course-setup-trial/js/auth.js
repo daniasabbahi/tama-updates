@@ -28,6 +28,8 @@ function unlock(text) {
   document.body.classList.remove("locked");
   const g = $("gate"); if (g) g.hidden = true;
   const w = $("who-bar"); if (w) { w.hidden = !text; w.innerHTML = text || ""; const o = $("sign-out"); if (o) o.onclick = (e) => { e.preventDefault(); window.__tamaSignOut && window.__tamaSignOut(); }; }
+  // Log out button in the top bar (Dania 2026-12-20): always visible while signed in, never cut off like the old link
+  const lo = $("btn-logout"); if (lo) { lo.hidden = !text || !window.__tamaSignOut; lo.onclick = (e) => window.__tamaSignOut && window.__tamaSignOut(e); }
 }
 window.TAMA_AUTH = { isKau, KAU_TRIAL_END };
 
@@ -96,7 +98,19 @@ else {
       } catch (e) { /* the list is only for the owner */ }
     };
     let creating = false;
-    const out = async (e) => { e && e.preventDefault(); await F.signOut(auth); location.reload(); };
+    // Log out (Dania 2026-12-20): save everything first (this browser + the account copy), then sign out and show the sign-in page.
+    // Logging out never deletes courses: they stay on this computer and in the account.
+    const out = async (e) => {
+      e && e.preventDefault && e.preventDefault();
+      const app = document.body.classList.contains("locked") ? null : window.TAMA;   // on the sign-in page there is nothing to save
+      if (app && !window.confirm("Log out of TAMA?\n\nYour courses stay saved on this computer and in your account. You can sign in again at any time.")) return;
+      const lo = $("btn-logout"); if (lo) { lo.disabled = true; lo.textContent = "Logging out…"; }
+      try {
+        if (app && app.store && app.store.save) app.store.save();
+        if (app && app.cloud && app.cloud.saveNow) await Promise.race([app.cloud.saveNow(), new Promise((r) => setTimeout(r, 8000))]);
+      } catch (err) { /* the copy on this computer is already saved; the account copy catches up at the next sign-in */ }
+      await F.signOut(auth); location.reload();
+    };
     window.__tamaSignOut = out;
     document.querySelectorAll(".g-out").forEach((a) => (a.onclick = out));
     async function after(user) {
@@ -123,7 +137,7 @@ else {
         const na = $("nav-admin"); if (na) na.hidden = String(user.email).toLowerCase() !== ADMIN_EMAIL;
         window.TAMA_USER = user;
         setTimeout(() => window.dispatchEvent(new Event("tama-signed-in")), 0);   // js/cloud.js starts the account copy
-        unlock(`<span>${html(user.email)}${kau ? ` · <span class="who-trial">free trial until 30 Sep 2027</span>` : ""}</span> · <a href="#" id="sign-out">Sign out</a>`);
+        unlock(`<span>${html(user.email)}${kau ? ` · <span class="who-trial">free trial until 30 Sep 2027</span>` : ""}</span>`);
       } else {
         $("g-nmail").textContent = user.email;
         $("g-nowhy").textContent = /@stu\.kau\.edu\.sa$/i.test(user.email) ? "TAMA is for KAU staff. Student emails (stu.kau.edu.sa) are not included." : "TAMA has a free trial for KAU staff with an @kau.edu.sa email. For other users, subscriptions will open soon.";

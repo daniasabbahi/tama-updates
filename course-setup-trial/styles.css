@@ -719,6 +719,7 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .who-bar { font-size: 12.5px; color: var(--soft); white-space: nowrap; }
 .who-bar a { color: var(--mauve-dark); }
 .who-trial { color: var(--ok); }
+#btn-logout { flex: none; }
 @media (max-width: 760px) { .who-bar { display: none; } }
 .gate[hidden] { display: none !important; }
 
