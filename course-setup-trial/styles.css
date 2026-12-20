@@ -762,7 +762,7 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 .cs-qt input[type=text] { width: 100%; min-width: 160px; }
 .pr-skip { margin: 4px 0 0; }
 @media (max-width: 760px) { .cs-sec { grid-template-columns: minmax(0, 1fr); } .cs-qt { display: block; overflow-x: auto; } }
-.cs-qt th:nth-child(1), .cs-qt td:nth-child(1) { width: 34px; } .cs-qt th:nth-child(3), .cs-qt td:nth-child(3) { width: 60px; } .cs-qt th:nth-child(4), .cs-qt td:nth-child(4) { width: 38%; }
+.cs-qt th:nth-child(1), .cs-qt td:nth-child(1) { width: 34px; } .cs-qt th:nth-child(2), .cs-qt td:nth-child(2) { width: 34%; } .cs-qt th:nth-child(3), .cs-qt td:nth-child(3) { width: 64px; } .cs-qt th:nth-child(4), .cs-qt td:nth-child(4) { width: 74px; } .cs-qt th:nth-child(5), .cs-qt td:nth-child(5) { width: 20%; }
 .cs-more { margin-top: 6px; } .cs-more summary { cursor: pointer; color: var(--mauve); font-weight: 600; font-size: 13px; } .cs-more .chips { margin-top: 6px; }
 .bp-tbl td.stmt { min-width: 200px; overflow-wrap: normal; } /* whole words, never split letters (Dania rule) */
 .dr-embed > .sec-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 8px; } .dr-embed > .sec-head h2 { display: none; }
