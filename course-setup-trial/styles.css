@@ -1131,3 +1131,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .cs-tblq { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px dashed var(--mauve, #8a5a7c); border-radius: 8px; background: #fff; }
 .eb-here tr.eb-grp td { background: var(--cream, #f8f4ee); color: var(--navy, #14365d); }
 .cs-qt th:nth-child(7), .cs-qt td:nth-child(7) { width: 118px; }
+.cs-gap { margin-top: 3px; font-size: 11px; padding: 1px 2px; width: 100%; }
