@@ -1124,3 +1124,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .toast.share-alert.share-offer .row-btns .btn { color: var(--navy); border-color: var(--navy); }
 .toast.share-alert.share-offer .row-btns .btn.primary { background: var(--navy); color: #fff; }
 .eb-here td { vertical-align: middle; }
+.cs-spics { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.cs-spic { position: relative; display: block; } .cs-spic img { width: 100%; max-width: 760px; height: auto; border: 1px solid var(--line); border-radius: 6px; display: block; background: #fff; }
+.cs-spic .btn { position: absolute; top: 4px; right: 4px; padding: 0 5px; }
+.cs-tblq { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px dashed var(--mauve, #8a5a7c); border-radius: 8px; background: #fff; }
