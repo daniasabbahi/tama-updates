@@ -1132,3 +1132,4 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .eb-here tr.eb-grp td { background: var(--cream, #f8f4ee); color: var(--navy, #14365d); }
 .cs-qt th:nth-child(7), .cs-qt td:nth-child(7) { width: 118px; }
 .cs-gap { margin-top: 3px; font-size: 11px; padding: 1px 2px; width: 100%; }
+.cs-num { width: 100%; margin-bottom: 3px; font-size: 12px; } .cs-hd { display: block; font-size: 11px; }
