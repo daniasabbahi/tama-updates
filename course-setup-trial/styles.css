@@ -1145,3 +1145,12 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 /* bring back questions removed from an exam together (Dania 2026-12-24) */
 .eb-back { border: 1px solid #d9cbb5; background: #fbf7ef; border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
 .eb-back-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 0 0; }
+
+/* Question bank page: simpler (Dania 2026-12-24) */
+.qb-where { margin: 6px 0 0; padding: 8px 12px; border-left: 4px solid #7a4d6e; background: #f6eff3; border-radius: 6px; font-size: 14px; }
+.qb-more { margin: 4px 0 8px; }
+.qb-more > summary { cursor: pointer; color: #5b3a52; font-size: 14px; padding: 4px 0; }
+.qb-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.qb-type { border: 1px solid #d9cbb5; background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.qb-type b { margin-left: 4px; }
+.qb-type.on { background: #14365d; border-color: #14365d; color: #fff; }
