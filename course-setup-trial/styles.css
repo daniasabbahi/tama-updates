@@ -1141,3 +1141,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qf-pic img { max-height: 90px; max-width: 200px; border: 1px solid var(--line, #e3dccf); border-radius: 4px; }
 .qf-scen { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .qf-scenbox { margin: 6px 0; padding: 8px; border: 1px dashed var(--mauve, #8a5a7f); border-radius: 8px; } .qx-scen { display: block; margin-top: 4px; font-size: 12px; } .qx-scen textarea { width: 100%; font-size: 12px; } .qx-newsc { margin-top: 4px; } .qx-onsc { margin-top: 4px; }
 .qb-list tr.qb-set td { background: var(--cream, #f8f4ee); font-size: 12.5px; color: var(--navy, #14365d); border-top: 2px solid var(--mauve, #8a5a7f); } .qb-list tr.qb-inset td:nth-child(n+3) { border-left: 0; } .qb-list tr.qb-inset td:first-child { border-left: 3px solid var(--mauve, #8a5a7f); }
+
+/* bring back questions removed from an exam together (Dania 2026-12-24) */
+.eb-back { border: 1px solid #d9cbb5; background: #fbf7ef; border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+.eb-back-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 0 0; }
