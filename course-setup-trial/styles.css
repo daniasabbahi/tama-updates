@@ -1290,3 +1290,8 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 @media (max-width: 1100px) { .ov-res { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-res > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 1000px) { .ov-stages { grid-template-columns: minmax(0, 1fr); } .ov-head { flex-wrap: wrap; } }
 @media (max-width: 760px) { .ov-courses { grid-template-columns: minmax(0, 1fr); } .ov-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-w { grid-template-columns: minmax(0, 1fr); gap: 6px; } .ov-k { grid-template-columns: 52px minmax(0, 1fr) 70px; } }
+/* Calendar: the private link */
+#cll-box h4 { margin-top: 4px; } #cll-box h4 ~ h4 { margin-top: 16px; }
+.cll-ticks { display: grid; gap: 4px; margin: 8px 0; } .cll-ticks .tick-line { margin: 0; }
+.cll-step { border-top: 1px solid var(--sand); padding: 10px 0; } .cll-step b, .cll-step span { display: block; } .cll-step b { color: var(--navy); } .cll-step span { font-size: 13px; line-height: 1.5; margin-bottom: 6px; }
+#cll-qr { padding: 2px 0; } #cll-qr svg { display: block; width: 180px; height: 180px; background: #fff; border-radius: 8px; }
