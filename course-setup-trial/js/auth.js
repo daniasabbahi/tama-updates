@@ -134,7 +134,7 @@ else {
       }
       if (reached) note(user, allowed ? (kau ? "KAU free trial" : "Subscriber") : "No access");
       if (allowed) {
-        const na = $("nav-admin"); if (na) na.hidden = String(user.email).toLowerCase() !== ADMIN_EMAIL;
+        for (const id of ["nav-admin", "nav-reports"]) { const na = $(id); if (na) na.hidden = String(user.email).toLowerCase() !== ADMIN_EMAIL; }
         window.TAMA_USER = user;
         setTimeout(() => window.dispatchEvent(new Event("tama-signed-in")), 0);   // js/cloud.js starts the account copy
         unlock(`<span>${html(user.email)}${kau ? ` · <span class="who-trial">free trial until 30 Sep 2027</span>` : ""}</span>`);

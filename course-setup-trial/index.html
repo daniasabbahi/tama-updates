@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612241247">
+<link rel="stylesheet" href="styles.css?v=202612281618">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14365d">
 <link rel="icon" href="icons/favicon-32.png" type="image/png">
@@ -60,6 +60,7 @@
     <a href="#documents" data-page="documents">Documents and reports</a>
     <a href="#settings" data-page="settings">Settings</a>
     <a href="#admin" data-page="admin" id="nav-admin" hidden>Users (admin)</a>
+    <a href="#reports" data-page="reports" id="nav-reports" hidden>Reports (admin) <span class="nav-n" id="nav-reports-n" title="New reports" hidden></span></a>
   </nav>
   <div class="side-foot">Trial: every page except the Overview is built.<br>Data is saved on this computer and in your account.</div>
 </aside>
@@ -97,7 +98,16 @@
   </div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="fab-row">
+<button class="help-btn rep-btn" id="rep-btn" title="Tell the TAMA team about an error, a concern or something missing"><span class="rep-long">Report a problem or idea</span><span class="rep-short">Report</span></button>
 <button class="help-btn" id="help-btn" title="Not sure how to do something? Get the steps for this page and answers to common questions."><span class="dot"></span>Ask the assistant</button>
+</div>
+<div class="panel-wrap" id="rep-wrap" hidden>
+  <div class="panel help-panel" role="dialog" aria-label="Report a problem or idea">
+    <div class="panel-head"><h3>Report a problem or idea</h3><button class="icon-btn" id="rep-close" aria-label="Close">×</button></div>
+    <div id="rep-body"></div>
+  </div>
+</div>
 <div class="panel-wrap" id="help-wrap" hidden>
   <div class="panel help-panel" role="dialog" aria-label="Ask the assistant">
     <div class="panel-head"><h3>Ask the assistant</h3><button class="icon-btn" id="help-close" aria-label="Close">×</button></div>
@@ -105,6 +115,6 @@
   </div>
 </div>
 
-<script type="module" src="js/auth.js?v=202612241247"></script>
+<script type="module" src="js/auth.js?v=202612281618"></script>
 </body>
 </html>
