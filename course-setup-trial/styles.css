@@ -1334,7 +1334,8 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-easyl .qe-more { margin-top: 4px; font-size: 13px; color: #555; }
 .qb-easyl .qe-meta { margin-top: 6px; font-size: 12.5px; color: #6b6b6b; }
 .qb-easyl .qe-kept { color: #9a5b00; }
-.qb-easyl th:nth-child(3), .qb-easyl td:nth-child(3) { width: 120px; white-space: nowrap; }
-.qb-easyl th:nth-child(4), .qb-easyl td:nth-child(4) { width: 150px; }
-.qb-easyl th:nth-child(5), .qb-easyl td:nth-child(5) { width: 175px; white-space: nowrap; }
+.qb-easyl th:nth-child(3), .qb-easyl td:nth-child(3) { width: 140px; }
+.qb-easyl th:nth-child(4), .qb-easyl td:nth-child(4) { width: 110px; white-space: nowrap; }
+.qb-easyl th:nth-child(5), .qb-easyl td:nth-child(5) { width: 150px; }
+.qb-easyl th:nth-child(6), .qb-easyl td:nth-child(6) { width: 175px; white-space: nowrap; }
 .qb-easyl th { white-space: nowrap; }
