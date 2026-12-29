@@ -844,8 +844,8 @@ body.locked .side, body.locked .main, body.locked .scrim { display: none !import
 /* Settings: Use AI with TAMA, two boxes side by side */
 .ai-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 6px; }
 @media (max-width: 900px) { .ai-opts { grid-template-columns: 1fr; } }
-.ai-opt { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; }
-.ai-opt.rec { border: 2px solid var(--mauve); background: var(--cream-soft); }
+.ai-opt { border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; background: #fff; }
+.ai-opt.rec { padding: 14px 16px; border: 2px solid var(--mauve); background: var(--cream-soft); }
 .ai-opt h3 { font: 600 18px var(--serif); color: var(--navy); margin: 2px 0 6px; }
 .ai-opt p { margin: 6px 0; }
 .ai-opt-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--mauve-dark); background: var(--mauve-tint); border-radius: 10px; padding: 2px 9px; }
@@ -1311,9 +1311,9 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .cll-step { border-top: 1px solid var(--sand); padding: 10px 0; } .cll-step b, .cll-step span { display: block; } .cll-step b { color: var(--navy); } .cll-step span { font-size: 13px; line-height: 1.5; margin-bottom: 6px; }
 #cll-qr { padding: 2px 0; } #cll-qr svg { display: block; width: 180px; height: 180px; background: #fff; border-radius: 8px; }
 
-/* Connect an AI agent (js/connectai.js) */
+/* Use AI with TAMA: the folded parts (js/connectai.js) */
+.ca-more { margin-top: 14px; } .ca-fold[open] { padding-bottom: 12px; }
 .ca-apps .ai-opt { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }   /* tag, title, text and steps of boxes side by side start on one line */
-.ca-apps .ai-opt:not(.rec) { padding: 15px 17px; }   /* the recommended box has a 1px thicker frame */
 .ca-apps .ai-opt > * { min-width: 0; } .ca-apps .ai-opt-tag { justify-self: start; }
 .ca-apps .mcp-steps { margin-bottom: 6px; }
 .ca-apps .mcp-steps .btn { margin-left: 0; }

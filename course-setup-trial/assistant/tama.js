@@ -7,7 +7,7 @@
    <TAMA folder>/from_claude/, and TAMA asks the user to Add or Skip each one. It sends nothing anywhere by itself.
 
    Claude Desktop runs `node tama.js --folder <your TAMA folder>` (the TAMA.mcpb extension does this for you).
-   Other AI apps on the same computer (Claude Code, Cursor) can run the same command: see "Connect an AI agent" in TAMA.
+   Other AI apps on the same computer (Claude Code, Cursor) can run the same command: see Settings > Use AI with TAMA > Other AI apps.
 */
 "use strict";
 const fs = require("fs");
