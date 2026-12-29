@@ -1339,3 +1339,6 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-easyl th:nth-child(5), .qb-easyl td:nth-child(5) { width: 150px; }
 .qb-easyl th:nth-child(6), .qb-easyl td:nth-child(6) { width: 175px; white-space: nowrap; }
 .qb-easyl th { white-space: nowrap; }
+
+/* bank table: the Assessment column shows "Exam › sub-category" (Dania 2026-12-29) */
+.qb-list td.qb-used select.qb-partsel { display: block; margin-top: 4px; max-width: 150px; }
