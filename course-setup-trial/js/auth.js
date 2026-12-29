@@ -30,6 +30,8 @@ function unlock(text) {
   const w = $("who-bar"); if (w) { w.hidden = !text; w.innerHTML = text || ""; const o = $("sign-out"); if (o) o.onclick = (e) => { e.preventDefault(); window.__tamaSignOut && window.__tamaSignOut(); }; }
   // Log out button in the top bar (Dania 2026-12-20): always visible while signed in, never cut off like the old link
   const lo = $("btn-logout"); if (lo) { lo.hidden = !text || !window.__tamaSignOut; lo.onclick = (e) => window.__tamaSignOut && window.__tamaSignOut(e); }
+  // Change password (Dania 2026-12-29): under the person's email at the bottom of the side menu, and in Settings > Your data
+  const su = $("side-user"), me = window.TAMA_USER; if (su) { su.hidden = !me || !window.__tamaChangePw; if (me) { $("side-mail").textContent = me.email; $("side-mail").title = me.email; } $("btn-chpw").onclick = () => window.__tamaChangePw(); }
 }
 window.TAMA_AUTH = { isKau, KAU_TRIAL_END };
 
@@ -84,7 +86,7 @@ else {
     "auth/too-many-requests": "Too many tries. Please wait a few minutes and try again.", "auth/network-request-failed": "No internet connection. Please check it and try again." };
   const say = (e) => MSG[e && e.code] || `Something went wrong (${(e && (e.code || e.message)) || "unknown"}).`;
   try {
-    const F = await import("../vendor/firebase-bundle.js?v=2026121901");   // change the number when the bundle changes, so browsers fetch the new one
+    const F = await import("../vendor/firebase-bundle.js?v=2026122901");   // change the number when the bundle changes, so browsers fetch the new one
     const app = F.initializeApp({ apiKey: "AIzaSyDNdIsV1T3aH1slwelMF05RApnRI_pwecA", authDomain: "tama-848ff.firebaseapp.com",
       projectId: "tama-848ff", storageBucket: "tama-848ff.firebasestorage.app", messagingSenderId: "1091477469921", appId: "1:1091477469921:web:077855e2626d84e21515a0" });
     const auth = F.getAuth(app), db = F.getFirestore(app);
@@ -97,7 +99,7 @@ else {
         F.setDoc(F.doc(db, "users", user.uid), { email: user.email || "", verified: !!user.emailVerified, created, lastSignIn: F.serverTimestamp(), access }, { merge: true }).catch(() => {});
       } catch (e) { /* the list is only for the owner */ }
     };
-    let creating = false;
+    let creating = false, leaving = false;
     // Log out (Dania 2026-12-20): save everything first (this browser + the account copy), then sign out and show the sign-in page.
     // Logging out never deletes courses: they stay on this computer and in the account.
     const out = async (e) => {
@@ -109,13 +111,77 @@ else {
         if (app && app.store && app.store.save) app.store.save();
         if (app && app.cloud && app.cloud.saveNow) await Promise.race([app.cloud.saveNow(), new Promise((r) => setTimeout(r, 8000))]);
       } catch (err) { /* the copy on this computer is already saved; the account copy catches up at the next sign-in */ }
-      await F.signOut(auth); location.reload();
+      leaving = true; await F.signOut(auth); location.reload();
     };
     window.__tamaSignOut = out;
+    // Change password (Dania 2026-12-29): the current password is checked first, then the new one is saved in Firebase.
+    // TAMA never keeps or sees the passwords anywhere else. The person stays signed in here; other computers ask again.
+    window.__tamaChangePw = () => {
+      const user = auth.currentUser; if (!user || $("cp-dlg")) return;
+      const d = document.createElement("dialog"); d.id = "cp-dlg"; d.className = "cp-dlg"; d.setAttribute("aria-labelledby", "cp-h");
+      d.innerHTML = `<form class="gate-view" id="cp-form" novalidate>
+        <h3 id="cp-h">Change password</h3>
+        <p class="gate-muted">Your TAMA account: <b>${html(user.email)}</b></p>
+        <input type="text" value="${html(user.email)}" autocomplete="username" readonly hidden>
+        <label for="cp-old">Current password</label><input type="password" id="cp-old" autocomplete="current-password">
+        <p class="gate-muted cp-forgot"><button type="button" class="cp-link" id="cp-forgot">I forgot my current password</button></p>
+        <label for="cp-new">New password (at least 6 characters)</label><input type="password" id="cp-new" autocomplete="new-password">
+        <label for="cp-new2">New password again</label><input type="password" id="cp-new2" autocomplete="new-password">
+        <label class="cp-show"><input type="checkbox" id="cp-show"> Show the passwords</label>
+        <div id="cp-err" class="gate-err" role="alert" hidden></div>
+        <div class="cp-btns"><button type="button" class="btn" id="cp-cancel">Cancel</button><button type="submit" class="btn primary" id="cp-save">Change password</button></div>
+      </form>`;
+      document.body.appendChild(d);
+      let busy = false;
+      const bad = (t, id) => { $("cp-err").textContent = t || ""; $("cp-err").hidden = !t; if (id) $(id).focus(); };
+      const setBusy = (b) => { busy = b; for (const id of ["cp-save", "cp-cancel", "cp-forgot"]) $(id).disabled = b; $("cp-save").textContent = b ? "Please wait…" : "Change password"; };
+      const done = (title, text) => { busy = false; d.innerHTML = `<div class="gate-view"><h3 id="cp-h">${title}</h3><p>${text}</p><div class="cp-btns"><button type="button" class="btn primary" id="cp-ok">OK</button></div></div>`; $("cp-ok").onclick = () => d.close(); $("cp-ok").focus(); };
+      d.addEventListener("cancel", (e) => { if (busy) e.preventDefault(); });
+      d.addEventListener("keydown", (e) => { if (busy && e.key === "Escape") e.preventDefault(); });   // Chrome lets a second Esc close it otherwise
+      d.addEventListener("close", () => d.remove());
+      $("cp-cancel").onclick = () => d.close();
+      $("cp-show").onchange = (e) => { for (const id of ["cp-old", "cp-new", "cp-new2"]) $(id).type = e.target.checked ? "text" : "password"; };
+      $("cp-forgot").onclick = async () => {
+        bad(""); setBusy(true);
+        try { await F.sendPasswordResetEmail(auth, user.email); done("Check your email", `We sent a link to <b>${html(user.email)}</b>. Open it to choose a new password, then sign in to TAMA with the new one. (Check the junk folder too.)`); }
+        catch (x) { if (d.isConnected) { setBusy(false); bad(say(x)); } }
+      };
+      $("cp-form").onsubmit = async (e) => {
+        e.preventDefault(); if (busy) return; bad("");
+        const old = $("cp-old").value, nw = $("cp-new").value;
+        if (!old) return bad("Please type your current password.", "cp-old");
+        if (nw.length < 6) return bad("The new password needs at least 6 characters.", "cp-new");
+        if (nw !== $("cp-new2").value) return bad("The two new passwords are not the same.", "cp-new2");
+        if (nw === old) return bad("The new password is the same as the current one. Please choose a different one.", "cp-new");
+        setBusy(true);
+        try {
+          await F.reauthenticateWithCredential(user, F.EmailAuthProvider.credential(user.email, old));
+          await F.updatePassword(user, nw);
+          done("Password changed", "Use the new password the next time you sign in. You stay signed in here; TAMA will ask for the new password on your other computers.");
+        } catch (x) {
+          if (!d.isConnected) return;
+          setBusy(false);
+          if (/invalid-credential|wrong-password/.test((x && x.code) || "")) bad("The current password is not right.", "cp-old");
+          else if (/user-token-expired|user-mismatch|user-not-found|requires-recent-login/.test((x && x.code) || "")) bad("Please log out, sign in again, and then change the password.");
+          else if (/password-does-not-meet-requirements/.test((x && x.code) || "")) bad("This new password is too simple. Please use a longer one, with letters and numbers.", "cp-new");
+          else bad(say(x));
+        }
+      };
+      d.showModal(); $("cp-old").focus();
+    };
     document.querySelectorAll(".g-out").forEach((a) => (a.onclick = out));
     async function after(user) {
       err("");
-      if (!user) { show("g-signin"); return; }
+      if (!user && window.TAMA_USER && !document.body.classList.contains("locked")) {   // signed out while TAMA is open (password changed elsewhere, or logged out in another tab)
+        if (leaving) return;   // Log out reloads by itself
+        try { window.TAMA && window.TAMA.store && window.TAMA.store.save(); sessionStorage.setItem("tama_signed_out", "1"); } catch (e) { /* the page saves by itself too */ }
+        location.reload(); return;
+      }
+      if (!user) {
+        show("g-signin");
+        try { if (sessionStorage.getItem("tama_signed_out")) { sessionStorage.removeItem("tama_signed_out"); err("You were signed out, for example because the password was changed. Please sign in again. Your courses are saved on this computer."); } } catch (e) { /* only a message */ }
+        return;
+      }
       if (!user.emailVerified) { note(user, "Email not confirmed yet"); $("g-vmail").textContent = user.email; show("g-verify"); return; }
       show("g-wait");
       const kau = isKau(user.email), now = Date.now();
