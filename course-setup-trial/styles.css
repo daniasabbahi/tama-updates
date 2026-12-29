@@ -1296,3 +1296,15 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .cll-ticks { display: grid; gap: 4px; margin: 8px 0; } .cll-ticks .tick-line { margin: 0; }
 .cll-step { border-top: 1px solid var(--sand); padding: 10px 0; } .cll-step b, .cll-step span { display: block; } .cll-step b { color: var(--navy); } .cll-step span { font-size: 13px; line-height: 1.5; margin-bottom: 6px; }
 #cll-qr { padding: 2px 0; } #cll-qr svg { display: block; width: 180px; height: 180px; background: #fff; border-radius: 8px; }
+
+/* Connect an AI agent (js/connectai.js) */
+.ca-apps .ai-opt { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }   /* tag, title, text and steps of boxes side by side start on one line */
+.ca-apps .ai-opt:not(.rec) { padding: 15px 17px; }   /* the recommended box has a 1px thicker frame */
+.ca-apps .ai-opt > * { min-width: 0; } .ca-apps .ai-opt-tag { justify-self: start; }
+.ca-apps .mcp-steps { margin-bottom: 6px; }
+.ca-apps .mcp-steps .btn { margin-left: 0; }
+.ca-in { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--field); border-radius: 8px; font: inherit; font-size: 13px; background: #fff; }
+.ca-in:not(:placeholder-shown) { background: var(--filled); }
+.ca-code { margin: 0 0 8px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ca-apps .faq .btn { margin-bottom: 10px; }
+.ca-tbl { font-size: 13.5px; }
