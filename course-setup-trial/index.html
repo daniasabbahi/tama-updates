@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612291319">
+<link rel="stylesheet" href="styles.css?v=202612291536">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14365d">
 <link rel="icon" href="icons/favicon-32.png" type="image/png">
@@ -77,7 +77,7 @@
       <span class="save-state" id="save-state"></span><span class="save-state cloud-state" id="cloud-state"></span><span class="save-state cloud-state" id="share-state"></span>
       <span class="who-bar" id="who-bar" hidden></span>
       <button class="btn sm" id="btn-install" hidden title="Add TAMA to this computer: it opens from its own icon, in its own window">Install TAMA</button>
-      <button class="btn sm" id="btn-chat" hidden title="Write to the people who share this course with you">Chat <span class="nav-n" id="chat-n" hidden></span></button>
+      <button class="btn sm" id="btn-chat" hidden title="Write to the people who share this course with you"><span class="chat-emo" aria-hidden="true">💬</span> Chat <span class="nav-n" id="chat-n" hidden></span></button>
       <button class="btn sm" id="btn-data">Your data</button>
       <button class="btn sm" id="btn-logout" hidden title="Leave TAMA on this computer. Your courses stay saved.">Log out</button>
     </div>
@@ -113,7 +113,7 @@
 </div>
 <div class="panel-wrap" id="chat-wrap" hidden>
   <div class="panel help-panel chat-panel" role="dialog" aria-label="Course chat">
-    <div class="panel-head"><h3>Course chat</h3><button class="icon-btn" id="chat-close" aria-label="Close">×</button></div>
+    <div class="panel-head"><h3>💬 Course chat</h3><button class="icon-btn" id="chat-close" aria-label="Close">×</button></div>
     <div id="chat-body"></div>
   </div>
 </div>
@@ -124,6 +124,6 @@
   </div>
 </div>
 
-<script type="module" src="js/auth.js?v=202612291319"></script>
+<script type="module" src="js/auth.js?v=202612291536"></script>
 </body>
 </html>

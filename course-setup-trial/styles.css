@@ -1383,3 +1383,4 @@ body:has(#chat-wrap:not([hidden])) .toasts { bottom: auto; top: 60px; }   /* a n
 .qck .qck-t th { width: 170px; font-weight: 600; color: var(--navy); } .qck .qck-t ul { margin: 0; padding: 0; list-style: none; } .qck .qck-t li + li { margin-top: 5px; } .qck .qck-t li.big { font-weight: 600; color: #7c2d12; }
 .qck .qck-t tr:last-child > * { border-bottom: 0; } .qck .qck-ok { color: var(--ok); } .qck .note { margin: 8px 0; } .qck .row-btns { margin-top: 8px; } .qck-all { margin: 8px 0; }
 @media (max-width: 600px) { .qck .qck-t th, .qck .qck-t td { display: block; width: auto; } .qck .qck-t th { border-bottom: 0; padding-bottom: 0; } }
+.chat-emo { font-size: 17px; line-height: 1; }
