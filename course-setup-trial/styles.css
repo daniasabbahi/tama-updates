@@ -1312,7 +1312,7 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .aw-way:hover { border-color: var(--field); } .aw-way.on { border-color: var(--mauve); background: var(--cream-soft); }
 .aw-steps { margin-top: 18px; } .aw-steps h3 { font: 600 18px var(--serif); color: var(--navy); margin: 0 0 4px; }
 .aw-steps .tick { margin-top: 10px; } .aw-steps .fld { margin: 6px 0; max-width: 520px; } .aw-steps .grid { max-width: 720px; }
-.aw-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; padding-bottom: 8px; } .aw-ex h4 { margin: 4px 0; } .aw-ex ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+.aw-ex { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; padding-bottom: 8px; } .aw-ex h4 { margin: 4px 0; } .aw-fill { color: var(--mauve-dark); font-weight: 600; } .aw-ex ul { margin: 0; padding-left: 18px; line-height: 1.7; }
 @media (max-width: 760px) { .aw-pick { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } .aw-way { grid-row: auto; grid-template-rows: none; } .aw-ex { grid-template-columns: minmax(0, 1fr); } }
 
 /* Question bank dashboard: one row per course (Dania 2026-12-29) */
