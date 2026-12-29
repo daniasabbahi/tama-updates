@@ -1342,3 +1342,12 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 
 /* bank table: the Assessment column shows "Exam › sub-category" (Dania 2026-12-29) */
 .qb-list td.qb-used select.qb-partsel { display: block; margin-top: 4px; max-width: 150px; }
+
+/* Check this question (js/qcheck.js, Dania 2026-12-29) */
+.qck-link { background: none; border: 0; padding: 4px 0 0; color: var(--mauve-dark); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.qck-link.has { color: #9a3412; font-weight: 600; }
+.qck { background: var(--cream-soft); border: 1px solid var(--sand); border-radius: 10px; padding: 12px 14px; margin: 6px 0 10px; text-align: left; }
+.qck .qck-t { width: 100%; border-collapse: collapse; } .qck .qck-t th, .qck .qck-t td { background: none; border: 0; border-bottom: 1px solid var(--line); padding: 7px 8px 7px 0; text-align: left; vertical-align: top; font-size: 13px; color: var(--ink); white-space: normal; }
+.qck .qck-t th { width: 170px; font-weight: 600; color: var(--navy); } .qck .qck-t ul { margin: 0; padding: 0; list-style: none; } .qck .qck-t li + li { margin-top: 5px; } .qck .qck-t li.big { font-weight: 600; color: #7c2d12; }
+.qck .qck-t tr:last-child > * { border-bottom: 0; } .qck .qck-ok { color: var(--ok); } .qck .note { margin: 8px 0; } .qck .row-btns { margin-top: 8px; } .qck-all { margin: 8px 0; }
+@media (max-width: 600px) { .qck .qck-t th, .qck .qck-t td { display: block; width: auto; } .qck .qck-t th { border-bottom: 0; padding-bottom: 0; } }
