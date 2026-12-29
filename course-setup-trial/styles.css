@@ -1336,5 +1336,5 @@ h2 .opt-tag { font-size: 14px; font-weight: 500; font-family: inherit; }
 .qb-easyl .qe-kept { color: #9a5b00; }
 .qb-easyl th:nth-child(3), .qb-easyl td:nth-child(3) { width: 120px; white-space: nowrap; }
 .qb-easyl th:nth-child(4), .qb-easyl td:nth-child(4) { width: 150px; }
-.qb-easyl th:nth-child(5), .qb-easyl td:nth-child(5) { width: 140px; }
+.qb-easyl th:nth-child(5), .qb-easyl td:nth-child(5) { width: 175px; white-space: nowrap; }
 .qb-easyl th { white-space: nowrap; }
