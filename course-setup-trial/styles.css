@@ -1423,3 +1423,8 @@ body:has(#chat-wrap:not([hidden])) .toasts { bottom: auto; top: 60px; }   /* a n
 .yr-tbl th.ctr { text-align: center; } .yr-tbl th:first-child { width: 172px; } .yr-tbl td b { overflow-wrap: normal; }
 body[data-page="compare-years"] .ch-legend i[style*="dashed"] { width: 26px; border-radius: 0; }
 @media (max-width: 760px) { .yr-tbl { min-width: 640px; } .bp-wrap:has(> .yr-tbl) { overflow-x: auto; } .yr-tbl th:first-child { width: 110px; } }
+.yr-pick { max-width: 720px; margin-bottom: 10px; } .yr-pick th.ctr { text-align: center; } .yr-pick th:first-child { width: 52px; } .yr-pick td { padding: 9px 8px; vertical-align: middle; font-size: 13.5px; }
+.yr-pick label { display: block; cursor: pointer; font-weight: 600; } .yr-pick tr.off td, .yr-pick tr.off label { color: var(--soft); font-weight: 400; cursor: default; }
+.yr-pick input[type=checkbox] { display: block; margin: 0 auto; } .yr-pick th { vertical-align: middle; }
+.yr-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 8px; } .yr-key label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--navy); cursor: pointer; } .yr-key input { width: 16px; height: 16px; margin: 0; accent-color: var(--mauve); }
+.yr-key span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--soft); } .yr-na { color: var(--soft); font-size: 12px; }
