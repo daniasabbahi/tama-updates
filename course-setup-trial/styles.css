@@ -306,6 +306,8 @@ body.panel-open .fab-row { display: none; }
   .save-state { display: none; }
   .picker-row { flex-direction: column; }
   .tbl { font-size: 12px; }
+  .link-tbl col { width: auto !important; }
+  .link-tbl col:nth-child(3) { width: 26% !important; }
   .tbl th, .tbl td { padding-left: 4px; padding-right: 4px; }
   .clo-tbl, .clo-tbl tbody, .clo-tbl tr, .clo-tbl td { display: block; width: 100%; }
   .clo-tbl colgroup, .clo-tbl thead, .clo-tbl tr[hidden] { display: none; }
@@ -1397,8 +1399,6 @@ body:has(#chat-wrap:not([hidden])) .toasts { bottom: auto; top: 60px; }   /* a n
 .sec-st { table-layout: auto; } .sec-st th, .sec-st td { white-space: nowrap; }
 .sec-t tr.sec-all td, .sec-t td.sec-comb:not(.kpi-below) { background: var(--mauve-tint); font-weight: 700; color: var(--navy); }
 .sec-slo td { font-size: 12.5px; } .sec-slo td:not(.kpi-below) { background: #fcfbf8; } .sec-slo td:first-child { padding-inline-start: 24px; } .sec-slo td span { color: var(--soft); }
-.ct-h { position: relative; top: -3px; } .clo-tree { min-width: 0; } .clo-tree .sec-low { display: inline-block; } .clo-tree .ct-d, .clo-tree .ct-t { width: 68px; } .clo-tree .ct-n { width: 80px; } .clo-tree .ct-p { width: 88px; } .clo-tree th, .clo-tree td { overflow-wrap: break-word; word-break: normal; }
-@media (max-width: 760px) { .clo-tree .ct-d { width: 50px; } .clo-tree .ct-t { width: 46px; } .clo-tree .ct-n, .clo-tree .ct-p { width: 52px; } .clo-tree th, .clo-tree td { padding: 7px 3px; } .clo-tree th { font-size: 10.5px; } }
 .sec-rg { position: relative; height: 18px; background: linear-gradient(var(--sand), var(--sand)) center / 100% 2px no-repeat; } .sec-rg i { position: absolute; top: 5px; height: 8px; border-radius: 8px; background: #b9c8da; }
 .sec-rg b { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--navy); border: 2px solid #fff; } .sec-rg u { position: absolute; top: -5px; height: 28px; border-left: 2px dashed #c2410c; }
 .sec-lg { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12.5px; color: var(--soft); margin-top: 8px; align-items: center; } .sec-lg i { display: inline-block; margin-right: 6px; } .sec-lg i.r { width: 18px; height: 8px; border-radius: 8px; background: #b9c8da; } .sec-lg i.a { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); } .sec-lg i.p { height: 14px; border-left: 2px dashed #c2410c; vertical-align: -3px; }
