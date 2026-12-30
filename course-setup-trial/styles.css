@@ -1384,3 +1384,20 @@ body:has(#chat-wrap:not([hidden])) .toasts { bottom: auto; top: 60px; }   /* a n
 .qck .qck-t tr:last-child > * { border-bottom: 0; } .qck .qck-ok { color: var(--ok); } .qck .note { margin: 8px 0; } .qck .row-btns { margin-top: 8px; } .qck-all { margin: 8px 0; }
 @media (max-width: 600px) { .qck .qck-t th, .qck .qck-t td { display: block; width: auto; } .qck .qck-t th { border-bottom: 0; padding-bottom: 0; } }
 .chat-emo { font-size: 17px; line-height: 1; }
+
+
+/* Compare across years (js/years.js, Dania 2026-12-30): the CLO boxes of a row share the lines of their parts, so everything lines up */
+.yr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; margin: 8px 0 14px; }
+.yr-c { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 4px; }
+.yr-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--navy); } .yr-h b { font-size: 15px; overflow-wrap: anywhere; } .yr-v { font: 700 24px/1.2 var(--serif); }
+.yr-t { font-size: 13px; line-height: 1.45; color: var(--ink); }
+.yr-d { font-size: 12.5px; color: var(--soft); } .yr-n { display: block; color: #9a3412; font-weight: 600; }
+.yr-c svg { align-self: end; }
+.yr-k { max-width: none; } .yr-k .big { white-space: nowrap; }
+.yr-tbl td, .yr-tbl th { font-size: 12.5px; }
+.yr-w { padding: 8px 0; border-top: 1px solid #f3cfb4; } .ov-warn .yr-w details { border-top: 0; } .ov-warn .yr-w summary { padding: 4px 0; font-size: 13px; }
+.yr-tbl .mg-out { display: block; font-size: 11px; font-weight: 500; color: var(--soft); }
+.yr-k { gap: 14px; row-gap: 0; margin-bottom: 0; } .yr-k .kcard { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-bottom: 14px; }
+.yr-tbl th.ctr { text-align: center; } .yr-tbl th:first-child { width: 172px; } .yr-tbl td b { overflow-wrap: normal; }
+body[data-page="compare-years"] .ch-legend i[style*="dashed"] { width: 26px; border-radius: 0; }
+@media (max-width: 760px) { .yr-tbl { min-width: 640px; } .bp-wrap:has(> .yr-tbl) { overflow-x: auto; } .yr-tbl th:first-child { width: 110px; } }
