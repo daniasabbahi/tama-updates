@@ -1428,3 +1428,9 @@ body[data-page="compare-years"] .ch-legend i[style*="dashed"] { width: 26px; bor
 .yr-pick input[type=checkbox] { display: block; margin: 0 auto; } .yr-pick th { vertical-align: middle; }
 .yr-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 4px 0 8px; } .yr-key label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--navy); cursor: pointer; } .yr-key input { width: 16px; height: 16px; margin: 0; accent-color: var(--mauve); }
 .yr-key span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--soft); } .yr-na { color: var(--soft); font-size: 12px; }
+
+/* The coordinator's Course Report and Course Specification (js/secdocs.js) */
+.sd-g { margin: 12px 0; align-items: start; } .sd-l { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 18px; } .sd-g .sd-l { min-height: 36px; } .sd-tw { margin: 16px 0; }
+.sd-back { border: 0; background: none; padding: 0; font: 600 11.5px var(--font); color: var(--mauve); text-decoration: underline; cursor: pointer; white-space: nowrap; } .sd-back[hidden] { display: none; }
+.sd-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; font-size: 12px; color: var(--soft); } .sd-pick b { width: 100%; font-size: 12px; } .sd-pick .sec-ch { font-size: 12px; padding: 4px 11px; min-height: 30px; text-align: start; border-radius: 14px; }
+.sd-t td { vertical-align: middle; } .sd-t td:has(textarea) { vertical-align: top; } .sd-t textarea.cell { width: 100%; } .sd-clo { min-width: 900px; }
